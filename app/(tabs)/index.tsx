@@ -1,13 +1,12 @@
 import React from "react";
 import { StyleSheet } from "react-native";
-
 import { HelloWave } from "@/components/HelloWave";
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { Card } from "@/components/ui/card";
 import { Box } from "@/components/ui/box";
-
+ 
 import { Textarea, TextareaInput } from "@/components/ui/textarea";
 import {
   FormControl,
@@ -43,7 +42,7 @@ export default function HomeScreen() {
         <ThemedText>Password to BIP39 Mnemonic Generator</ThemedText>
       </ThemedView>
       <ThemedView style={styles.cardContainer}>
-        <Card className="p-0 rounded-lg">
+        <Card variant="elevated" className="p-0 rounded-lg">
           <FormControl size="sm" className="w-full">
             <FormControlLabel>
               <FormControlLabelText>Password</FormControlLabelText>

@@ -52,6 +52,8 @@ export function GluestackUIProvider({
         documentElement.style.colorScheme = mode;
       }
     }
+
+    console.log(222,mode)
   }, [mode]);
 
   useSafeLayoutEffect(() => {
@@ -61,7 +63,7 @@ export function GluestackUIProvider({
     media.addListener(handleMediaQuery);
 
     return () => media.removeListener(handleMediaQuery);
-  }, [handleMediaQuery]);
+  }, [handleMediaQuery,mode]);
 
   useSafeLayoutEffect(() => {
     if (typeof window !== 'undefined') {

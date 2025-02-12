@@ -29,6 +29,7 @@ export function GluestackUIProvider({
 
   const colorSchemeName = getColorSchemeName(colorScheme, mode);
 
+  console.log(666,colorSchemeName)
   colorSchemeNW.set(mode);
 
   return (
