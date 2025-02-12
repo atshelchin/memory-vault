@@ -53,7 +53,7 @@ export function GluestackUIProvider({
       }
     }
 
-    console.log(222,mode)
+ 
   }, [mode]);
 
   useSafeLayoutEffect(() => {

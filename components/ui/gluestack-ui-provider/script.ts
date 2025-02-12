@@ -14,7 +14,7 @@ export const script = (mode: string) => {
     documentElement.classList.add(theme);
     documentElement.style.colorScheme = theme;
 
-    console.log(555,theme)
+ 
   } catch (e) {
     console.error(e);
   }

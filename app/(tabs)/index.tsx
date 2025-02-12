@@ -6,7 +6,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { Card } from "@/components/ui/card";
 import { Box } from "@/components/ui/box";
- 
+
 import { Textarea, TextareaInput } from "@/components/ui/textarea";
 import {
   FormControl,
@@ -76,7 +76,7 @@ export default function HomeScreen() {
                 }}
               >
                 {mnemonic.split(" ").map((word, index) => (
-                  <Box className="flex col-span-6">
+                  <Box className="flex col-span-6" key={index}>
                     <Badge size="md" variant="solid" action="muted">
                       <BadgeText className="font-bold mr-2">
                         {index + 1}
