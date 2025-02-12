@@ -1,3 +1,4 @@
+import React from "react";
 import { StyleSheet, Platform } from "react-native";
 
 import { HelloWave } from "@/components/HelloWave";
@@ -28,8 +29,32 @@ import {
 import { Badge, BadgeIcon, BadgeText } from "@/components/ui/badge";
 import { HStack } from "@/components/ui/hstack";
 import { Grid, GridItem } from "@/components/ui/grid";
+import { sha256 } from "@noble/hashes/sha2";
+import * as bip39 from "@scure/bip39";
+import { wordlist } from "@scure/bip39/wordlists/english";
+import * as Clipboard from "expo-clipboard";
+import {
+  useToast,
+  Toast,
+  ToastTitle,
+  ToastDescription,
+} from "@/components/ui/toast";
+import { CopyButton } from "@/components/CopyButton";
 
 export default function HomeScreen() {
+  const [password, setPassword] = React.useState("");
+  const mnemonic = React.useMemo(() => {
+    if (password.length == 0) {
+      return "";
+    } else {
+      return bip39.entropyToMnemonic(sha256(password), wordlist);
+    }
+  }, [password]);
+
+  const copyToClipboard = async () => {
+    await Clipboard.setStringAsync(mnemonic);
+  };
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
@@ -48,48 +73,51 @@ export default function HomeScreen() {
               <FormControlLabelText>Password</FormControlLabelText>
             </FormControlLabel>
             <Textarea>
-              <TextareaInput placeholder="Enter a strong, hard-to-crack password." />
+              <TextareaInput
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Enter a strong, hard-to-crack password."
+              />
             </Textarea>
-            <FormControlHelper>
+            {/* <FormControlHelper>
               <FormControlHelperText>Weak</FormControlHelperText>
-            </FormControlHelper>
+            </FormControlHelper> */}
           </FormControl>
         </Card>
-        <Button className="py-2 px-4 my-2">
-          <ButtonText size="sm">Calculate</ButtonText>
-        </Button>
       </ThemedView>
 
-      <ThemedView style={styles.cardContainer}>
-        <Card className="p-0 rounded-lg">
-          <FormControl size="sm" className="w-full">
-            <FormControlLabel>
-              <FormControlLabelText>Mnemonic</FormControlLabelText>
-            </FormControlLabel>
+      {mnemonic != "" && (
+        <ThemedView style={styles.cardContainer}>
+          <Card className="p-0 rounded-lg">
+            <FormControl size="sm" className="w-full">
+              <FormControlLabel>
+                <FormControlLabelText>Mnemonic</FormControlLabelText>
+              </FormControlLabel>
 
-            <Grid
-              className="gap-2"
-              _extra={{
-                className: "grid-cols-12",
-              }}
-            >
-              {Array.from({ length: 24 }).map((_, index) => (
-                <Box className="flex col-span-6">
-                  <Badge size="md" variant="solid" action="muted">
-                    <BadgeText className="font-bold mr-2">
-                      {index + 1}
-                    </BadgeText>
-                    <BadgeText>Verified</BadgeText>
-                  </Badge>
-                </Box>
-              ))}
-            </Grid>
-          </FormControl>
-        </Card>
-        <Button className="py-2 px-4 my-2">
-          <ButtonText size="sm">Copy</ButtonText>
-        </Button>
-      </ThemedView>
+              <Grid
+                className="gap-2"
+                _extra={{
+                  className: "grid-cols-12",
+                }}
+              >
+                {mnemonic.split(" ").map((word, index) => (
+                  <Box className="flex col-span-6">
+                    <Badge size="md" variant="solid" action="muted">
+                      <BadgeText className="font-bold mr-2">
+                        {index + 1}
+                      </BadgeText>
+                      <BadgeText>{word}</BadgeText>
+                    </Badge>
+                  </Box>
+                ))}
+              </Grid>
+            </FormControl>
+          </Card>
+         
+
+          <CopyButton value={mnemonic} />
+        </ThemedView>
+      )}
     </ParallaxScrollView>
   );
 }
