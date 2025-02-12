@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Platform } from "react-native";
+import { StyleSheet } from "react-native";
 
 import { HelloWave } from "@/components/HelloWave";
 import ParallaxScrollView from "@/components/ParallaxScrollView";
@@ -7,53 +7,29 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { Card } from "@/components/ui/card";
 import { Box } from "@/components/ui/box";
-import { Text } from "@/components/ui/text";
-import {
-  Avatar,
-  AvatarFallbackText,
-  AvatarImage,
-} from "@/components/ui/avatar";
-import { Button, ButtonText } from "@/components/ui/button";
-import { Divider } from "@/components/ui/divider";
-import { Heading } from "@/components/ui/heading";
-import { Image } from "@/components/ui/image";
-import { VStack } from "@/components/ui/vstack";
+
 import { Textarea, TextareaInput } from "@/components/ui/textarea";
 import {
   FormControl,
   FormControlLabel,
   FormControlLabelText,
-  FormControlHelper,
-  FormControlHelperText,
 } from "@/components/ui/form-control";
-import { Badge, BadgeIcon, BadgeText } from "@/components/ui/badge";
-import { HStack } from "@/components/ui/hstack";
-import { Grid, GridItem } from "@/components/ui/grid";
+import { Badge, BadgeText } from "@/components/ui/badge";
+import { Grid } from "@/components/ui/grid";
 import { sha256 } from "@noble/hashes/sha2";
 import * as bip39 from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
-import * as Clipboard from "expo-clipboard";
-import {
-  useToast,
-  Toast,
-  ToastTitle,
-  ToastDescription,
-} from "@/components/ui/toast";
 import { CopyButton } from "@/components/CopyButton";
 
 export default function HomeScreen() {
   const [password, setPassword] = React.useState("");
   const mnemonic = React.useMemo(() => {
-    if (password.length == 0) {
+    if (password.length === 0) {
       return "";
     } else {
       return bip39.entropyToMnemonic(sha256(password), wordlist);
     }
   }, [password]);
-
-  const copyToClipboard = async () => {
-    await Clipboard.setStringAsync(mnemonic);
-  };
 
   return (
     <ParallaxScrollView
@@ -86,7 +62,7 @@ export default function HomeScreen() {
         </Card>
       </ThemedView>
 
-      {mnemonic != "" && (
+      {mnemonic !== "" && (
         <ThemedView style={styles.cardContainer}>
           <Card className="p-0 rounded-lg">
             <FormControl size="sm" className="w-full">
@@ -113,7 +89,6 @@ export default function HomeScreen() {
               </Grid>
             </FormControl>
           </Card>
-         
 
           <CopyButton value={mnemonic} />
         </ThemedView>

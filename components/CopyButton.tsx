@@ -3,7 +3,6 @@ import {
   useToast,
   Toast,
   ToastTitle,
-  ToastDescription,
 } from "@/components/ui/toast";
 import React from "react";
 import * as Clipboard from "expo-clipboard";
