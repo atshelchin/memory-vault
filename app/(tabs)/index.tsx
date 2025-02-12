@@ -14,7 +14,7 @@ import {
   FormControlLabelText,
 } from "@/components/ui/form-control";
 import { Badge, BadgeText } from "@/components/ui/badge";
-import { Grid } from "@/components/ui/grid";
+import { Grid, GridItem } from "@/components/ui/grid";
 import { sha256 } from "@noble/hashes/sha2";
 import * as bip39 from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
@@ -76,14 +76,21 @@ export default function HomeScreen() {
                 }}
               >
                 {mnemonic.split(" ").map((word, index) => (
-                  <Box className="flex col-span-6" key={index}>
-                    <Badge size="md" variant="solid" action="muted">
-                      <BadgeText className="font-bold mr-2">
-                        {index + 1}
-                      </BadgeText>
-                      <BadgeText>{word}</BadgeText>
-                    </Badge>
-                  </Box>
+                  <GridItem
+                    className="bg-background-50 p-2 rounded-md"
+                    _extra={{
+                      className: "col-span-4",
+                    }}
+                  >
+                    <Box className="flex" key={index}>
+                      <Badge size="md" variant="solid" action="muted">
+                        <BadgeText className="font-bold mr-2">
+                          {index + 1}
+                        </BadgeText>
+                        <BadgeText className="normal-case">{word}</BadgeText>
+                      </Badge>
+                    </Box>
+                  </GridItem>
                 ))}
               </Grid>
             </FormControl>

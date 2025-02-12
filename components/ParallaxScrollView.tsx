@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactElement } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, SafeAreaView } from "react-native";
 import Animated, {
   // interpolate,
   useAnimatedRef,
@@ -52,7 +52,8 @@ Props) {
         scrollIndicatorInsets={{ bottom }}
         contentContainerStyle={{ paddingBottom: bottom }}
       >
-        {/* <Animated.View
+        <SafeAreaView>
+          {/* <Animated.View
           style={[
             styles.header,
             { backgroundColor: headerBackgroundColor[colorScheme] },
@@ -60,7 +61,8 @@ Props) {
           ]}>
           {headerImage}
         </Animated.View> */}
-        <ThemedView style={styles.content}>{children}</ThemedView>
+          <ThemedView style={styles.content}>{children}</ThemedView>
+        </SafeAreaView>
       </Animated.ScrollView>
     </ThemedView>
   );
