@@ -26,7 +26,7 @@ export default function HomeScreen() {
     if (password.length === 0) {
       return "";
     } else {
-      return bip39.entropyToMnemonic(sha256(password), wordlist);
+      return bip39.entropyToMnemonic(sha256(password.trim()), wordlist);
     }
   }, [password]);
 
@@ -77,9 +77,9 @@ export default function HomeScreen() {
               >
                 {mnemonic.split(" ").map((word, index) => (
                   <GridItem
-                    className="bg-background-50 p-2 rounded-md"
+                    className="bg-background-50 p-1 rounded-md"
                     _extra={{
-                      className: "col-span-4",
+                      className: "col-span-6",
                     }}
                   >
                     <Box className="flex" key={index}>
@@ -87,7 +87,7 @@ export default function HomeScreen() {
                         <BadgeText className="font-bold mr-2">
                           {index + 1}
                         </BadgeText>
-                        <BadgeText className="normal-case">{word}</BadgeText>
+                        <BadgeText className="normal-case text-lg">{word}</BadgeText>
                       </Badge>
                     </Box>
                   </GridItem>
