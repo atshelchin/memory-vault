@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.shelchin.memory-vault"
+      "bundleIdentifier": "com.shelchin.memory-vault",
+      "deploymentTarget": "15.1"
     },
     "android": {
       "adaptiveIcon": {
