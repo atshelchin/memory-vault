@@ -19,19 +19,61 @@ export default function TabTwoScreen() {
       }
     >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
+        <ThemedText type="title">About Memory Vault</ThemedText>
       </ThemedView>
-      <ThemedText>
-        The basic principle of this app is: Mnemonic = BIP39(SHA256(Password))
+
+      <ThemedText style={styles.subtitle}>
+        Transform your password into a secure BIP39 mnemonic phrase for cryptocurrency wallet recovery.
       </ThemedText>
-      <Collapsible title="Who created this app?">
-        <ThemedText>This app was developed by Shelchin.</ThemedText>
-      </Collapsible>
-      <Collapsible title="Is this app open-source?">
+
+      <Collapsible title="🔐 What is Memory Vault?">
         <ThemedText>
-          Yes. The source code is available on
-          https://github.com/atshelchin/memory-vault, allowing anyone to review,
-          audit, and contribute to its development.
+          Memory Vault is a secure tool that converts your password into a BIP39 mnemonic phrase.
+          Instead of storing your crypto wallet's seed phrase, you only need to remember your password.
+          {'\n\n'}
+          The app uses the formula:{'\n'}
+          <ThemedText style={styles.formula}>Mnemonic = BIP39(SHA256(Password))</ThemedText>
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="✨ How does it work?">
+        <ThemedText>
+          1. Enter a strong, memorable password{'\n'}
+          2. Click "Generate Mnemonic" to create your seed phrase{'\n'}
+          3. View your 24-word mnemonic phrase in a grid{'\n'}
+          4. Copy the phrase or scan the QR code to import it into your wallet{'\n'}
+          5. Never store the mnemonic - just remember your password!
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="🛡️ Security Features">
+        <ThemedText>
+          • 100% offline - no internet connection required{'\n'}
+          • No data storage - everything stays on your device{'\n'}
+          • Deterministic generation - same password always produces the same mnemonic{'\n'}
+          • SHA256 hashing ensures strong entropy{'\n'}
+          • Compatible with all BIP39-compliant wallets
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="⚠️ Important Warning">
+        <ThemedText style={styles.warning}>
+          Choose a STRONG password! Your cryptocurrency security depends on it. Use a long, unique password with mixed characters that only you know. Never share your password or mnemonic phrase with anyone.
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="💻 Open Source">
+        <ThemedText>
+          Memory Vault is fully open-source and auditable.{'\n\n'}
+          GitHub: github.com/atshelchin/memory-vault{'\n\n'}
+          Anyone can review, verify, and contribute to the code. This transparency ensures the app does exactly what it claims - nothing more, nothing less.
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="👨‍💻 Developer">
+        <ThemedText>
+          Created by Shelchin{'\n'}
+          A privacy-focused developer committed to building secure, transparent tools for cryptocurrency users.
         </ThemedText>
       </Collapsible>
     </ParallaxScrollView>
@@ -48,5 +90,18 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: "row",
     gap: 8,
+  },
+  subtitle: {
+    fontSize: 16,
+    marginBottom: 16,
+    opacity: 0.8,
+  },
+  formula: {
+    fontFamily: "monospace",
+    fontWeight: "bold",
+  },
+  warning: {
+    color: "#ff6b6b",
+    fontWeight: "600",
   },
 });

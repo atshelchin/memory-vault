@@ -48,9 +48,7 @@
       }
     },
     "owner": "shelchin",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0",
     "updates": {
       "url": "https://u.expo.dev/bb09bbe2-c5c4-48d3-9e1b-09864b891fbb"
     }

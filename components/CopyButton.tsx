@@ -10,8 +10,13 @@ import * as Clipboard from "expo-clipboard";
 export function CopyButton({ value }: { value: string }) {
   const toast = useToast();
   const [toastId, setToastId] = React.useState(0);
+  const [copied, setCopied] = React.useState(false);
+
   const handleToast = () => {
     copyToClipboard(value);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+
     if (!toast.isActive(toastId)) {
       showNewToast();
     }
@@ -38,8 +43,12 @@ export function CopyButton({ value }: { value: string }) {
     });
   };
   return (
-    <Button className="py-2 px-4 my-2" onPress={handleToast}>
-      <ButtonText>Copy</ButtonText>
+    <Button
+      className="py-2 px-4 my-2"
+      onPress={handleToast}
+      action={copied ? "positive" : "primary"}
+    >
+      <ButtonText>{copied ? "✓ Copied!" : "Copy"}</ButtonText>
     </Button>
   );
 }
